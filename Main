@@ -1,0 +1,199 @@
+import React, { useState, useEffect } from "react";
+import { Phone, MapPin, Mail, Sparkles } from "lucide-react";
+
+/* ================= DATA ================= */
+
+const mockData = {
+  business: {
+    name: "La Guerra del Gusto",
+    tagline: "Cake Designer di Napoli",
+    phone: "+39 339 442 4220",
+    location: "Napoli",
+    email: "Ornella.guer@gmail.com"
+  },
+  about: {
+    description:
+      "Sono una cake designer specializzata nella creazione di dolci unici e memorabili. Ogni creazione racconta una storia."
+  },
+  services: [
+    { title: "Cake Design" },
+    { title: "Royal Icing Cookies" },
+    { title: "Sweet Table" },
+    { title: "Catering Buffet" }
+  ],
+  gallery: [
+    {
+      url: "https://customer-assets.emergentagent.com/job_de4b53ac-40d4-4b53-b776-d6a2e9ee6755/artifacts/yq8vknd6_e5c4ceda-cb45-4318-8ff2-925be81cbbf0.jpeg"
+    }
+  ]
+};
+
+/* ================= HEADER ================= */
+
+const Header = () => {
+
+  const [isScrolled,setIsScrolled]=useState(false);
+
+  useEffect(()=>{
+    const handleScroll=()=>setIsScrolled(window.scrollY>50);
+    window.addEventListener("scroll",handleScroll);
+    return()=>window.removeEventListener("scroll",handleScroll);
+  },[]);
+
+  const scrollTo=id=>{
+    document.getElementById(id)?.scrollIntoView({behavior:"smooth"});
+  };
+
+  return(
+<header className={`fixed w-full z-50 transition-all ${isScrolled?"bg-white shadow-lg":""}`}>
+<div className="max-w-7xl mx-auto h-20 flex justify-between items-center px-6">
+
+<button onClick={()=>scrollTo("home")} className="text-2xl font-bold text-purple-900">
+La Guerra del Gusto
+</button>
+
+<nav className="flex gap-6">
+{["home","about","services","gallery","contact"].map(sec=>(
+<button key={sec} onClick={()=>scrollTo(sec)}>
+{sec==="home"?"Home":sec==="about"?"Chi Sono":sec==="services"?"Servizi":sec==="gallery"?"Galleria":"Contatti"}
+</button>
+))}
+
+<a href={`tel:${mockData.business.phone}`} className="bg-purple-700 text-white px-4 py-2 rounded-full flex items-center gap-2">
+<Phone size={18}/>Chiama
+</a>
+
+</nav>
+
+</div>
+</header>
+  );
+};
+
+/* ================= HERO ================= */
+
+const Hero=()=>{
+
+return(
+<section id="home" className="min-h-screen flex items-center justify-center bg-purple-50 pt-20">
+
+<div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 px-6 items-center">
+
+<div>
+<div className="flex gap-2 items-center mb-4">
+<Sparkles className="text-purple-600"/> Cake Designer Napoli
+</div>
+
+<h1 className="text-6xl font-bold text-purple-900">
+La Guerra del Gusto
+</h1>
+
+<p className="text-xl mt-6 text-purple-700">
+Trasformo i tuoi momenti speciali in dolci opere d'arte.
+</p>
+
+<div className="flex items-center gap-3 mt-4">
+<MapPin/> {mockData.business.location}
+</div>
+
+</div>
+
+<img src={mockData.gallery[0].url} className="rounded-3xl shadow-2xl"/>
+
+</div>
+</section>
+);
+};
+
+/* ================= ABOUT ================= */
+
+const About=()=>(
+<section id="about" className="py-24 text-center max-w-4xl mx-auto px-6">
+<h2 className="text-4xl font-bold text-purple-900">Chi Sono</h2>
+<p className="mt-6 text-lg text-purple-700">{mockData.about.description}</p>
+</section>
+);
+
+/* ================= SERVICES ================= */
+
+const Services=()=>(
+<section id="services" className="py-24 bg-purple-50">
+
+<h2 className="text-center text-4xl font-bold text-purple-900 mb-12">
+Servizi
+</h2>
+
+<div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto px-6">
+{mockData.services.map((s,i)=>(
+<div key={i} className="bg-white p-6 rounded-2xl shadow">
+{s.title}
+</div>
+))}
+</div>
+
+</section>
+);
+
+/* ================= GALLERY ================= */
+
+const Gallery=()=>(
+<section id="gallery" className="py-24 text-center">
+
+<h2 className="text-4xl font-bold text-purple-900 mb-12">Galleria</h2>
+
+<img src={mockData.gallery[0].url} className="mx-auto rounded-3xl shadow-2xl"/>
+
+</section>
+);
+
+/* ================= CONTACT ================= */
+
+const Contact=()=>(
+<section id="contact" className="py-24 bg-purple-100 text-center">
+
+<h2 className="text-4xl font-bold text-purple-900">Contatti</h2>
+
+<div className="mt-10 space-y-6 flex flex-col items-center text-lg">
+
+<a href={`tel:${mockData.business.phone}`} className="flex gap-3 items-center">
+<Phone/> {mockData.business.phone}
+</a>
+
+<a href={`mailto:${mockData.business.email}`} className="flex gap-3 items-center hover:underline">
+<Mail/> {mockData.business.email}
+</a>
+
+<div className="flex gap-3 items-center">
+<MapPin/> {mockData.business.location}
+</div>
+
+</div>
+
+</section>
+);
+
+/* ================= FOOTER ================= */
+
+const Footer=()=>(
+<footer className="py-8 text-center bg-purple-900 text-white">
+© La Guerra del Gusto
+</footer>
+);
+
+/* ================= APP ================= */
+
+export default function App(){
+return(
+<div>
+
+<Header/>
+<Hero/>
+<About/>
+<Services/>
+<Gallery/>
+<Contact/>
+<Footer/>
+
+</div>
+);
+}
